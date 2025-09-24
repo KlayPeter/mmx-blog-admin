@@ -1,0 +1,286 @@
+// Global Style Variables
+:root {
+  // Colors
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+
+  // Text colors
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+
+  // Border colors
+  --border-color: #dcdfe6;
+  --border-light: #e4e7ed;
+
+  // Background colors
+  --background-color: #f5f7fa;
+
+  // Component sizes
+  --header-height: 60px;
+  --form-item-margin: 20px;
+  --section-margin: 30px;
+  --border-radius: 8px;
+
+  // Animation durations
+  --transition-duration: 0.3s;
+}
+
+// Animation Keyframes
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Base Layout Classes
+.app-container {
+  padding: 16px;
+  background-color: var(--background-color);
+  min-height: calc(100vh - var(--header-height));
+}
+
+// Card Component Styling
+.base-card {
+  margin-bottom: var(--section-margin);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-duration) ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Section Headers
+.section-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    position: relative;
+    padding-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .el-icon {
+      color: var(--primary-color);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 18px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+  }
+}
+
+// Page Title Component
+.page-header {
+  margin-bottom: 24px;
+  animation: fadeIn 0.5s ease-in-out;
+
+  .page-title {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .el-icon {
+      font-size: 24px;
+      color: var(--primary-color);
+    }
+  }
+
+  .page-desc {
+    font-size: 16px;
+    color: var(--text-regular);
+    margin: 0;
+  }
+}
+
+// Form Section Styling
+.form-section {
+  margin-bottom: var(--section-margin);
+  animation: fadeIn var(--transition-duration) ease-in-out;
+}
+
+// Form Tips and Helper Text
+.form-tip,
+.upload-tip {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .el-icon {
+    color: var(--warning-color);
+    font-size: 14px;
+  }
+}
+
+// Action Buttons Area
+.form-actions {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-light);
+
+  .primary-button {
+    min-width: 120px;
+  }
+}
+
+// Editor Common Styles
+.editor-base {
+  height: 600px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+
+  &__panel {
+    width: 50%;
+    height: 100%;
+    position: relative;
+
+    &--editor {
+      border-right: 1px solid var(--border-light);
+    }
+
+    &--preview {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__header {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-regular);
+    background-color: #f9fafc;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  &__textarea {
+    width: 100%;
+    height: 100%;
+    border: none;
+    resize: none;
+    padding: 16px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: #f9fafc;
+    outline: none;
+  }
+
+  &__preview {
+    flex: 1;
+    height: calc(100% - 37px);
+    padding: 16px;
+    overflow: auto;
+    background-color: #fff;
+    text-align: left;
+  }
+}
+
+// Upload Area Styling
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+
+  .upload-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+  }
+
+  .upload-text {
+    font-size: 14px;
+  }
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #1a1a1a;
+    --border-light: #333;
+    --text-primary: #e0e0e0;
+    --text-regular: #b0b0b0;
+    --text-secondary: #909090;
+  }
+
+  .editor-base {
+    &__textarea {
+      background-color: #252525;
+      color: #e0e0e0;
+    }
+
+    &__preview,
+    &__header {
+      background-color: #2a2a2a;
+      color: #e0e0e0;
+    }
+  }
+}
+
+// Responsive Styles
+@media screen and (max-width: 768px) {
+  .editor-base {
+    flex-direction: column;
+    height: auto;
+
+    &__panel {
+      width: 100%;
+      height: 400px;
+
+      &--editor {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+    }
+  }
+
+  .form-actions {
+    flex-direction: column;
+
+    .el-button {
+      width: 100%;
+    }
+  }
+}
